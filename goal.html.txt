@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Custom Goal Overlay</title>
+<style>
+body {
+  margin: 0;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  text-align: center;
+}
+#goalBox {
+  background: rgba(0, 0, 0, 0.5);
+  border: 3px solid #00FFAA;
+  border-radius: 20px;
+  width: 600px;
+  margin: auto;
+  padding: 20px;
+  box-shadow: 0 0 20px #00FFAA;
+}
+#bar {
+  width: 100%;
+  height: 25px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00FFAA, #0077FF);
+  transition: width 0.5s ease;
+}
+</style>
+</head>
+<body>
+  <div id="goalBox">
+    <h2>🏆 Wins: <span id="count">0</span> / <span id="target">50</span></h2>
+    <div id="bar"><div id="fill"></div></div>
+  </div>
+
+<script>
+let current = 0;
+const target = 50;
+
+function updateBar() {
+  document.getElementById('count').textContent = current;
+  document.getElementById('fill').style.width = `${(current / target) * 100}%`;
+  if (current >= target) {
+    document.body.innerHTML = '<h1 style="color:lime;font-size:60px;">🎉 WIN!!! 🎉</h1>';
+    current = 0;
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.code === 'PageDown') {
+    current++;
+    updateBar();
+  }
+});
+
+updateBar();
+</script>
+</body>
+</html>
